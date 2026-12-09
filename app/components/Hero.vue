@@ -17,6 +17,7 @@
         <NuxtLink to="/contact" class="btn btn-primary">{{ t('hero.cta1') }}</NuxtLink>
         <a href="#experience" class="btn btn-outline">{{ t('hero.cta2') }}</a>
         <NuxtLink to="/cv" class="btn btn-outline">{{ t('hero.cta3') }}</NuxtLink>
+        <a href="/cv-ats.html" class="btn btn-outline" download>Télécharger CV</a>
       </div>
     </div>
 
@@ -63,14 +64,14 @@ const { t } = useLocale()
 
 <style scoped>
 .hero {
-  --espresso: #2a1f18;
-  --espresso-2: #35281e;
-  --espresso-line: rgba(245, 239, 230, 0.10);
-  --amber: #e2a15b;
-  --amber-soft: #d99a58;
-  --mint-ok: #9ec49a;
-  --border-soft: rgba(44, 24, 16, 0.12);
-  --shadow-warm: 0 30px 60px -25px rgba(139, 58, 31, 0.35), 0 10px 24px -12px rgba(44, 24, 16, 0.25);
+  --espresso: #1a1a1a;
+  --espresso-2: #262626;
+  --espresso-line: rgba(250, 250, 250, 0.10);
+  --amber: #0d9488;
+  --amber-soft: #14b8a6;
+  --mint-ok: #34d399;
+  --border-soft: rgba(26, 26, 26, 0.12);
+  --shadow-warm: 0 30px 60px -25px rgba(13, 148, 136, 0.35), 0 10px 24px -12px rgba(26, 26, 26, 0.25);
 
   display: grid;
   grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
@@ -278,7 +279,7 @@ const { t } = useLocale()
 .term-tab {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.68rem;
-  color: rgba(245, 239, 230, 0.5);
+  color: rgba(250, 250, 250, 0.5);
   padding: 0.3rem 0.7rem;
   border-radius: 6px;
   white-space: nowrap;
@@ -288,7 +289,7 @@ const { t } = useLocale()
 }
 
 .term-tab.active {
-  background: rgba(226, 161, 91, 0.15);
+  background: rgba(13, 148, 136, 0.15);
   color: var(--amber);
   font-weight: 600;
 }
@@ -306,7 +307,7 @@ const { t } = useLocale()
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.79rem;
   line-height: 1.72;
-  color: rgba(245, 239, 230, 0.82);
+  color: rgba(250, 250, 250, 0.82);
 }
 
 .term-line {
@@ -333,15 +334,15 @@ const { t } = useLocale()
 .term-line.user .prompt-marker::before { content: "❯"; }
 .term-line.user { color: #f2e8dc; font-weight: 500; }
 
-.term-comment { color: rgba(245, 239, 230, 0.42); }
+.term-comment { color: rgba(250, 250, 250, 0.42); }
 
 .term-tool {
-  background: rgba(226, 161, 91, 0.09);
+  background: rgba(13, 148, 136, 0.09);
   border-left: 2px solid var(--amber);
   padding: 0.5rem 0.625rem;
   border-radius: 0 6px 6px 0;
   margin: 0.125rem 0;
-  color: rgba(245, 239, 230, 0.68);
+  color: rgba(250, 250, 250, 0.68);
   display: block;
 }
 
@@ -372,7 +373,7 @@ const { t } = useLocale()
   border-top: 1px solid var(--espresso-line);
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.66rem;
-  color: rgba(245, 239, 230, 0.45);
+  color: rgba(250, 250, 250, 0.45);
 }
 
 .term-footer .branch {
