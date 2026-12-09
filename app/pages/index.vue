@@ -24,7 +24,7 @@
     </div>
 
     <!-- About -->
-    <section id="about" class="section">
+    <section id="about" class="section fade-in">
       <div class="section-label">{{ t('about.label') }}</div>
       <h2 class="section-title">{{ t('about.title') }}</h2>
       <div class="about-grid">
@@ -44,14 +44,14 @@
     </section>
 
     <!-- Experience -->
-    <section id="experience" class="section">
+    <section id="experience" class="section fade-in">
       <div class="section-label">{{ t('exp.label') }}</div>
       <h2 class="section-title">{{ t('exp.title') }}</h2>
       <Timeline v-if="experiences" :experiences="experiences" />
     </section>
 
     <!-- Skills -->
-    <section id="skills" class="section">
+    <section id="skills" class="section fade-in">
       <div class="section-label">{{ t('skills.label') }}</div>
       <h2 class="section-title">{{ t('skills.title') }}</h2>
       <div class="skills-grid">
@@ -93,7 +93,7 @@
     </section>
 
     <!-- Side Projects -->
-    <section id="side-projects" class="section">
+    <section id="side-projects" class="section fade-in">
       <div class="section-label">Projets perso</div>
       <h2 class="section-title">Ce que je construis en dehors du boulot</h2>
       <div class="skills-grid">
@@ -113,7 +113,7 @@
     </section>
 
     <!-- Education -->
-    <section id="education" class="section">
+    <section id="education" class="section fade-in">
       <div class="section-label">{{ t('edu.label') }}</div>
       <h2 class="section-title">Education</h2>
       <div class="grid-2">
@@ -142,7 +142,7 @@
     </section>
 
     <!-- Contact (mini) -->
-    <section id="contact" class="section">
+    <section id="contact" class="section fade-in">
       <div class="section-label">Contact</div>
       <h2 class="section-title">{{ t('contact.title') }}</h2>
       <div class="contact-grid">
@@ -199,6 +199,17 @@ useSeoMeta({
   twitterCard: 'summary',
   twitterTitle: 'Chetana YIN \u2014 Engineering Manager',
   twitterDescription: description
+})
+
+onMounted(() => {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible')
+      }
+    })
+  }, { threshold: 0.1 })
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el))
 })
 </script>
 
