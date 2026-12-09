@@ -18,8 +18,8 @@
         <div class="stat-label">{{ t('stat.djust') }}</div>
       </div>
       <div class="stat">
-        <div class="stat-number">B2B</div>
-        <div class="stat-label">E-commerce at scale</div>
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Modules en prod</div>
       </div>
     </div>
 
@@ -55,15 +55,15 @@
       <div class="section-label">{{ t('skills.label') }}</div>
       <h2 class="section-title">{{ t('skills.title') }}</h2>
       <div class="skills-grid">
-        <SkillCard title="Backend" icon="⚙" :skills="skillsByCategory['Backend'] || []" />
-        <SkillCard title="Cloud & Serverless" icon="☁" :skills="skillsByCategory['Cloud & Serverless'] || []" />
-        <SkillCard title="Data & Infra" icon="🗃" :skills="skillsByCategory['Data & Infra'] || []" />
-        <SkillCard :title="t('skills.business')" icon="💰" :skills="skillsByCategory['Domaine métier'] || []" />
-        <SkillCard title="Management" icon="👥" :skills="skillsByCategory['Management'] || []" />
-        <SkillCard title="Frontend" icon="🌐" :skills="skillsByCategory['Frontend'] || []" />
-        <SkillCard title="Mobile" icon="📱" :skills="skillsByCategory['Mobile'] || []" />
-        <SkillCard title="AI-Augmented Dev" icon="🤖" :skills="skillsByCategory['AI-Augmented Dev'] || []" />
-        <SkillCard title="Local AI Infrastructure" icon="🧠" :skills="skillsByCategory['Local AI Infrastructure'] || []" />
+        <SkillCard title="Backend" icon="BE" :skills="skillsByCategory['Backend'] || []" />
+        <SkillCard title="Cloud & Serverless" icon="CS" :skills="skillsByCategory['Cloud & Serverless'] || []" />
+        <SkillCard title="Data & Infra" icon="DI" :skills="skillsByCategory['Data & Infra'] || []" />
+        <SkillCard :title="t('skills.business')" icon="DM" :skills="skillsByCategory['Domaine métier'] || []" />
+        <SkillCard title="Management" icon="MG" :skills="skillsByCategory['Management'] || []" />
+        <SkillCard title="Frontend" icon="FE" :skills="skillsByCategory['Frontend'] || []" />
+        <SkillCard title="Mobile" icon="MB" :skills="skillsByCategory['Mobile'] || []" />
+        <SkillCard title="AI-Augmented Dev" icon="AI" :skills="skillsByCategory['AI-Augmented Dev'] || []" />
+        <SkillCard title="Local AI Infrastructure" icon="LI" :skills="skillsByCategory['Local AI Infrastructure'] || []" />
       </div>
 
       <!-- AI Section -->
@@ -88,6 +88,26 @@
             <div class="ai-metric-value">0</div>
             <div class="ai-metric-label">{{ t('ai.m4') }}</div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Side Projects -->
+    <section id="side-projects" class="section">
+      <div class="section-label">Projets perso</div>
+      <h2 class="section-title">Ce que je construis en dehors du boulot</h2>
+      <div class="skills-grid">
+        <div class="highlight">
+          <div class="highlight-title">Parlons</div>
+          <div class="highlight-desc">Assistant IA de français pour Lys — tuteur proactif, mémoire vectorisée, mode dictionnaire et vocal. Next.js, PostgreSQL pgvector, GLM.</div>
+        </div>
+        <div class="highlight">
+          <div class="highlight-title">chetbox</div>
+          <div class="highlight-desc">Serveur perso Scaleway : ~22 services, 17 containers, Caddy, monitoring, backups. Déploiement par CI uniquement.</div>
+        </div>
+        <div class="highlight">
+          <div class="highlight-title">Chetbot</div>
+          <div class="highlight-desc">Bot Discord Hermes — lecture mails, sync Moogle, publication de sites statiques. Python, Docker, Caddy.</div>
         </div>
       </div>
     </section>
@@ -127,28 +147,28 @@
       <h2 class="section-title">{{ t('contact.title') }}</h2>
       <div class="contact-grid">
         <a href="mailto:chetana.yin@gmail.com" class="contact-item">
-          <span class="contact-icon">✉</span>
+          <span class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
           <div>
             <div class="contact-label">Email</div>
             <div class="contact-value">chetana.yin@gmail.com</div>
           </div>
         </a>
         <a href="https://www.linkedin.com/in/chetana-yin-79b36754/" target="_blank" class="contact-item">
-          <span class="contact-icon">🔗</span>
+          <span class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span>
           <div>
             <div class="contact-label">LinkedIn</div>
             <div class="contact-value">linkedin.com/in/chetana-yin</div>
           </div>
         </a>
         <a href="tel:+33651253580" class="contact-item">
-          <span class="contact-icon">📞</span>
+          <span class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
           <div>
             <div class="contact-label">{{ t('contact.phone') }}</div>
             <div class="contact-value">06 51 25 35 80</div>
           </div>
         </a>
         <div class="contact-item">
-          <span class="contact-icon">📍</span>
+          <span class="contact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
           <div>
             <div class="contact-label">{{ t('contact.location') }}</div>
             <div class="contact-value">{{ t('contact.location.value') }}</div>
