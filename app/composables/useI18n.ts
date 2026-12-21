@@ -1,6 +1,9 @@
 const translations: Record<string, Record<string, string>> = {
   // Navigation
-  'nav.about': { fr: 'A propos', en: 'About', km: 'អំពី' },
+  'nav.aria': { fr: 'Navigation principale', en: 'Main navigation', km: 'ការរុករកសំខាន់' },
+  'nav.skip': { fr: 'Aller au contenu', en: 'Skip to content', km: 'រំលងទៅខ្លឹមសារ' },
+  'nav.about': { fr: 'À propos', en: 'About', km: 'អំពី' },
+  'nav.labo': { fr: 'Labo', en: 'Lab', km: 'មន្ទីរពិសោធន៍' },
   'nav.experience': { fr: 'Expérience', en: 'Experience', km: 'បទពិសោធន៍' },
   'nav.skills': { fr: 'Compétences', en: 'Skills', km: 'ជំនាញ' },
   'nav.education': { fr: 'Formation', en: 'Education', km: 'ការអប់រំ' },
@@ -12,15 +15,19 @@ const translations: Record<string, Record<string, string>> = {
   // Hero
   'hero.badge': { fr: 'Ouvert aux opportunités', en: 'Open to opportunities', km: 'បើកទទួលឱកាស' },
   'hero.role1': { fr: 'Engineering Manager', en: 'Engineering Manager', km: 'Engineering Manager' },
-  'hero.role2': { fr: 'AI Tech Lead', en: 'AI Tech Lead', km: 'AI Tech Lead' },
+  'hero.role2': { fr: 'AI Infrastructure Engineer', en: 'AI Infrastructure Engineer', km: 'AI Infrastructure Engineer' },
   'hero.desc': {
-    fr: "Engineering Manager & hands-on tech lead avec <strong>13 ans d'expérience</strong>. Après avoir structuré et fait grandir la plateforme e-commerce B2B de DJUST, je pilote aujourd'hui une équipe IA sur un <strong>copilote commercial propulsé par des LLM</strong>.",
-    en: "Engineering Manager & hands-on tech lead with <strong>13 years of experience</strong>. After structuring and growing DJUST's B2B e-commerce platform, I now lead an AI team building an <strong>LLM-powered sales copilot</strong>.",
-    km: "Engineering Manager & hands-on tech lead ជាមួយ<strong>បទពិសោធន៍ ១៣ ឆ្នាំ</strong>។ បន្ទាប់ពីរចនាសម្ព័ន្ធ និងពង្រីកវេទិកា e-commerce B2B របស់ DJUST ឥឡូវនេះខ្ញុំដឹកនាំក្រុម IA លើ <strong>copilot ពាណិជ្ជកម្មដំណើរការដោយ LLM</strong>។"
+    fr: "Engineering Manager hands-on <strong>qui code</strong> : après avoir structuré la plateforme e-commerce B2B de DJUST, je pilote aujourd'hui une équipe IA sur un <strong>copilote commercial propulsé par des LLM</strong> — et je construis ma propre stack IA souveraine.",
+    en: "Hands-on Engineering Manager <strong>who codes</strong>: after building DJUST's B2B e-commerce platform, I now lead an AI team on an <strong>LLM-powered sales copilot</strong> — and run my own sovereign AI stack.",
+    km: "Engineering Manager hands-on <strong>ដែលសរសេរកូដ</strong>៖ បន្ទាប់ពីរៀបចំវេទិកា e-commerce B2B របស់ DJUST ឥឡូវនេះខ្ញុំដឹកនាំក្រុម IA លើ <strong>copilot ពាណិជ្ជកម្មដំណើរការដោយ LLM</strong> — ហើយខ្ញុំកសាង stack AI អធិបតេយ្យផ្ទាល់ខ្លួន។"
   },
   'hero.cta1': { fr: 'Me contacter', en: 'Contact me', km: 'ទាក់ទងខ្ញុំ' },
-  'hero.cta2': { fr: 'Mon parcours', en: 'My journey', km: 'ដំណើរកម្មរបស់ខ្ញុំ' },
-  'hero.cta3': { fr: 'CV format ATS', en: 'ATS Resume', km: 'ប្រវត្តិរូប ATS' },
+  'hero.cta2': { fr: 'CV — format ATS', en: 'Resume — ATS format', km: 'CV — ទម្រង់ ATS' },
+  'hero.cta3': { fr: 'Explorer le labo', en: 'Explore the lab', km: 'រកមើលមន្ទីរពិសោធន៍' },
+  'hero.link.journey': { fr: 'Mon parcours', en: 'My journey', km: 'ដំណើរកម្មរបស់ខ្ញុំ' },
+  'hero.link.cv': { fr: 'CV en ligne', en: 'Online resume', km: 'CV អនឡាញ' },
+  'hero.link.blog': { fr: 'Blog technique', en: 'Tech blog', km: 'ប្លុកបច្ចេកទេស' },
+  'hero.stackAria': { fr: 'Technologies utilisées au quotidien', en: 'Technologies used daily', km: 'បច្ចេកវិទ្យាប្រើប្រចាំថ្ងៃ' },
 
   // Hero — cockpit terminal mockup
   'hero.term1': { fr: "Vérifie l'isolation RLS avant le merge de la migration multi-tenant.", en: 'Check RLS isolation before merging the multi-tenant migration.', km: 'ពិនិត្យភាពឯកជនភាព RLS មុន merge migration multi-tenant។' },
@@ -41,14 +48,15 @@ const translations: Record<string, Record<string, string>> = {
   'stat.years': { fr: "Années d'expérience", en: 'Years of experience', km: 'ឆ្នាំនៃបទពិសោធន៍' },
   'stat.engineers': { fr: 'Ingénieurs managés', en: 'Engineers managed', km: 'វិស្វករដែលបានដឹកនាំ' },
   'stat.djust': { fr: 'Années sur la plateforme DJUST', en: 'Years on the DJUST platform', km: 'ឆ្នាំនៅលើវេទិកា DJUST' },
+  'stat.modules': { fr: 'Modules en prod', en: 'Modules in production', km: 'ម៉ូឌុលក្នុងផលិតកម្ម' },
 
   // About
-  'about.label': { fr: 'A propos', en: 'About', km: 'អំពី' },
+  'about.label': { fr: 'À propos', en: 'About', km: 'អំពី' },
   'about.title': { fr: 'Engineering Manager qui code', en: 'Engineering Manager who codes', km: 'Engineering Manager ដែលសរសេរកូដ' },
   'about.p1': {
-    fr: "Je ne suis pas le manager qui regarde des dashboards. Je suis dans le code, dans les reviews, dans les incidents. Quand un bug critique tombe en prod un vendredi soir, je suis celui qui ouvre le terminal.",
-    en: "I'm not the manager who stares at dashboards. I'm in the code, in the reviews, in the incidents. When a critical bug hits production on a Friday night, I'm the one who opens the terminal.",
-    km: "ខ្ញុំមិនមែនជា manager ដែលមើល dashboards ទេ។ ខ្ញុំនៅក្នុងកូដ នៅក្នុង reviews នៅក្នុង incidents។ នៅពេល bug ធ្ងន់ដល់ production នៅយប់សុក្រ ខ្ញុំជាអ្នកបើក terminal។"
+    fr: "<strong>Je ne suis pas le manager qui regarde des dashboards.</strong> Je suis dans le code, dans les reviews, dans les incidents. Quand un bug critique tombe en prod un vendredi soir, je suis celui qui ouvre le terminal.",
+    en: "<strong>I'm not the manager who stares at dashboards.</strong> I'm in the code, in the reviews, in the incidents. When a critical bug hits production on a Friday night, I'm the one who opens the terminal.",
+    km: "<strong>ខ្ញុំមិនមែនជា manager ដែលមើល dashboards ទេ។</strong> ខ្ញុំនៅក្នុងកូដ នៅក្នុង reviews នៅក្នុង incidents។ នៅពេល bug ធ្ងន់ដល់ production នៅយប់សុក្រ ខ្ញុំជាអ្នកបើក terminal។"
   },
   'about.p2': {
     fr: "Je suis arrivé chez DJUST en 2021 comme dev senior, pour aider à structurer une startup naissante — j'ai conçu la plateforme e-commerce B2B from scratch. Devenu tech lead, puis Engineering Manager en 2023 de l'équipe OMS (Order Management System, 5 personnes), j'ai gardé un pied dans le code à chaque étape. Depuis juin 2026, je suis toujours EM, mais d'une équipe IA plus resserrée, entièrement dédiée à un copilote commercial B2B propulsé par des LLM (djust-sales) — un retour à un rôle plus hands-on, entre architecture Python/LLM et management.",
@@ -111,12 +119,46 @@ const translations: Record<string, Record<string, string>> = {
     en: "Prevention (project context injected before coding), detection (post-commit quality gate in < 5s), review (LLM pre-analysis before human code review). My team of 6 now uses AI daily: code reviews, E2E tests, deployment briefings, incident analysis — +40% measured productivity.",
     km: "ការបង្ការ (contexte project មុនសរសេរកូដ) ការរកឃើញ (quality gate post-commit ក្នុង < 5s) review (ការវិភាគ LLM មុន code review មនុស្ស)។ ក្រុម ៦ នាក់របស់ខ្ញុំប្រើ AI ប្រចាំថ្ងៃ៖ code reviews tests E2E briefings MEP ការវិភាគ incidents — +40% ផលិតភាព។"
   },
+  'ai.m1': { fr: 'Skills IA custom', en: 'Custom AI skills', km: 'AI skills ផ្ទាល់ខ្លួន' },
   'ai.m2': { fr: 'MCP servers intégrés', en: 'Integrated MCP servers', km: 'MCP servers រួមបញ្ចូល' },
   'ai.m3': { fr: "Devs de l'équipe formés", en: 'Team devs trained', km: 'Devs ក្នុងក្រុមបានបណ្តុះបណ្តាល' },
   'ai.m4': { fr: 'Inference 100% on-device', en: '100% on-device inference', km: 'Inference 100% នៅលើម៉ាស៊ីន' },
+  'ai.labLink': { fr: 'Explorer le labo et les expérimentations', en: 'Explore the lab and experiments', km: 'រកមើលមន្ទីរពិសោធន៍ និងការពិសោធន៍' },
+
+  // Labo
+  'labo.label': { fr: 'Labo IA', en: 'AI Lab', km: 'មន្ទីរពិសោធន៍ AI' },
+  'labo.title': { fr: 'Ce que je construis maintenant', en: 'What I am building now', km: 'អ្វីដែលខ្ញុំកំពុងសាងសង់ឥឡូវនេះ' },
+  'labo.subtitle': {
+    fr: "Des expérimentations IA et des jeux 3D faits main avec des agents — pour garder la main sur la technique et tester ce qui marche vraiment.",
+    en: 'Hands-on AI experiments and 3D games built with agents — to stay sharp technically and test what actually works.',
+    km: 'ការពិសោធន៍ AI និងហ្គេម 3D ដែលបង្កើតដោយដៃជាមួយ agents — ដើម្បីរក្សាជំនាញបច្ចេកទេស និងសាកល្បងអ្វីដែលពិតជាដំណើរការ។'
+  },
+  'labo.pageIntro': {
+    fr: "Une carte de mes terrains de jeu : orchestration d'agents, infra perso souveraine, jeux 3D et outils du quotidien. Chaque projet dit le problème, l'approche, la stack et ce qu'il m'a appris — y compris ce qui n'est pas terminé.",
+    en: "A map of my playgrounds: agent orchestration, sovereign personal infra, 3D games and everyday tools. Each project states the problem, the approach, the stack and what it taught me — including what is not finished.",
+    km: 'ផែនទីកន្លែងសាកល្បងរបស់ខ្ញុំ៖ ការរៀបចំ agents ហេដ្ឋារចនាសម្ព័ន្ធផ្ទាល់ខ្លួន ហ្គេម 3D និងឧបករណ៍ប្រចាំថ្ងៃ។ គម្រោងនីមួយៗប្រាប់បញ្ហា វិធីសាស្ត្រ stack និងអ្វីដែលបានរៀន — រួមទាំងអ្វីដែលមិនទាន់រួច។'
+  },
+  'labo.pageKicker': { fr: 'Expérimentations & projets récents', en: 'Experiments & recent projects', km: 'ការពិសោធន៍ និងគម្រោងថ្មីៗ' },
+  'labo.ctaTitle': { fr: 'Un sujet qui parle à votre équipe ?', en: 'A topic that fits your team?', km: 'ប្រធានបទដែលសមនឹងក្រុមរបស់អ្នក?' },
+  'labo.cta': { fr: 'Tout le labo', en: 'See the full lab', km: 'មើលមន្ទីរពិសោធន៍ទាំងមូល' },
+  'labo.blogCta': { fr: "Lire les retours d'expérience", en: 'Read the write-ups', km: 'អានអត្ថបទបទពិសោធន៍' },
+  'labo.contactCta': { fr: 'Parlons de votre équipe', en: "Let's talk about your team", km: 'សន្ទនាអំពីក្រុមរបស់អ្នក' },
+  'labo.back': { fr: "Retour à l'accueil", en: 'Back to home', km: 'ត្រឡប់ទៅទំព័រដើម' },
+  'labo.problem': { fr: 'Problème', en: 'Problem', km: 'បញ្ហា' },
+  'labo.approach': { fr: 'Approche', en: 'Approach', km: 'វិធីសាស្ត្រ' },
+  'labo.stack': { fr: 'Stack', en: 'Stack', km: 'បច្ចេកវិទ្យា' },
+  'labo.shows': { fr: 'Ce que ça montre', en: 'What it shows', km: 'អ្វីដែលវាបង្ហាញ' },
+  'labo.visit': { fr: 'Ouvrir le projet', en: 'Open project', km: 'បើកគម្រោង' },
+  'labo.readPost': { fr: "Lire l'article", en: 'Read the post', km: 'អានអត្ថបទ' },
+  'labo.status.live': { fr: 'En ligne', en: 'Live', km: 'ដំណើរការ' },
+  'labo.status.prototype': { fr: 'Prototype jouable', en: 'Playable prototype', km: 'គម្រោងសាកល្បងលេងបាន' },
+  'labo.status.wip': { fr: 'En cours', en: 'In progress', km: 'កំពុងអភិវឌ្ឍ' },
+  'labo.status.private': { fr: 'En ligne · accès privé', en: 'Live · private access', km: 'ដំណើរការ · ចូលប្រើឯកជន' },
+  'labo.status.experiment': { fr: 'Expérimentation', en: 'Experiment', km: 'ការពិសោធន៍' },
 
   // Education
   'edu.label': { fr: 'Formation', en: 'Education', km: 'ការអប់រំ' },
+  'edu.title': { fr: 'Formation', en: 'Education', km: 'ការអប់រំ' },
   'edu.epitech': { fr: "Expert en Technologies de l'Information (BAC+5)", en: "IT Expert Degree (Master's level)", km: "សញ្ញាបត្រជំនាញបច្ចេកវិទ្យាព័ត៌មាន (BAC+5)" },
   'edu.beijing.year': { fr: '2011 - 2012 | Beijing, Chine', en: '2011 - 2012 | Beijing, China', km: '2011 - 2012 | Beijing ចិន' },
 

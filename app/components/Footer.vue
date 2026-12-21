@@ -20,12 +20,13 @@ const config = useRuntimeConfig()
 const version = '1.0.0'
 const commitSha = computed(() => config.public.commitSha || 'local')
 
-const deployDate = new Date().toISOString()
-const deployDateFormatted = new Date().toLocaleDateString('fr-FR', {
+// Date figée au rendu serveur puis réutilisée côté client : évite un mismatch d'hydratation.
+const deployDate = useState('deploy-date', () => new Date().toISOString())
+const deployDateFormatted = computed(() => new Date(deployDate.value).toLocaleDateString('fr-FR', {
   day: 'numeric',
   month: 'short',
   year: '2-digit'
-})
+}))
 </script>
 
 <style scoped>

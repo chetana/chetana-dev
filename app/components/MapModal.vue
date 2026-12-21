@@ -31,7 +31,7 @@ onMounted(async () => {
     maxZoom: 19
   }).addTo(leafletInstance)
 
-  const poly = L.polyline(coords, { color: '#c4963c', weight: 3, opacity: 0.9 }).addTo(leafletInstance)
+  const poly = L.polyline(coords, { color: '#0d9488', weight: 3, opacity: 0.9 }).addTo(leafletInstance)
   leafletInstance.fitBounds(poly.getBounds(), { padding: [20, 20] })
 })
 

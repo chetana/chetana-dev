@@ -13,8 +13,8 @@ export default defineNuxtConfig({
       short_name: 'Chetana',
       start_url: '/',
       display: 'standalone',
-      theme_color: '#c4963c',
-      background_color: '#f5f2ec',
+      theme_color: '#0d9488',
+      background_color: '#fafafa',
       icons: [
         { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' },
         { src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png' },
@@ -48,7 +48,7 @@ export default defineNuxtConfig({
   site: {
     url: 'https://chetana.fr',
     name: 'Chetana YIN',
-    description: 'Engineering Manager & hands-on tech lead avec 13 ans d\'exp\u00e9rience. Portfolio, projets et blog technique.',
+    description: 'Engineering Manager hands-on & AI Infrastructure Engineer : 13 ans d\'expérience, copilote LLM, stack IA souveraine, jeux 3D et blog technique.',
     defaultLocale: 'fr'
   },
   ogImage: {
@@ -62,7 +62,7 @@ export default defineNuxtConfig({
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'theme-color', content: '#c4963c' }
+        { name: 'theme-color', content: '#0d9488' }
       ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
@@ -83,6 +83,7 @@ export default defineNuxtConfig({
     '/blog': { swr: 3600 },
     '/blog/**': { swr: 3600 },
     '/projects': { swr: 3600 },
+    '/labo': { swr: 3600 },
     '/projects/**': { swr: 3600 },
     '/cv': { robots: false, swr: 3600 },
     '/api/blog/**': { swr: 3600 },

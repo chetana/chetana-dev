@@ -30,7 +30,7 @@ defineProps<{
 }
 
 .skill-card:hover {
-  border-color: rgba(196,150,60,0.45);
+  border-color: rgba(13,148,136,0.4);
   transform: translateY(-4px);
   box-shadow: var(--shadow-lg);
 }

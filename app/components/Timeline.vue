@@ -99,17 +99,17 @@ function formatDate(d: string): string {
 
 .timeline-item:hover::before {
   transform: scale(1.2);
-  box-shadow: 0 0 0 4px rgba(196,150,60,0.25);
+  box-shadow: 0 0 0 4px rgba(13,148,136,0.25);
 }
 
 .timeline-item.current::before {
-  box-shadow: 0 0 0 4px rgba(196, 150, 60, 0.3);
+  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.3);
   animation: pulse 2.5s ease-in-out infinite;
 }
 
 @keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 4px rgba(196,150,60,0.3); }
-  50% { box-shadow: 0 0 0 7px rgba(196,150,60,0.12); }
+  0%, 100% { box-shadow: 0 0 0 4px rgba(13,148,136,0.3); }
+  50% { box-shadow: 0 0 0 7px rgba(13,148,136,0.12); }
 }
 
 .timeline-date {

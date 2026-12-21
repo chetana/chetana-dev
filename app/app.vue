@@ -1,15 +1,18 @@
 <template>
   <div>
+    <a class="skip-link" href="#main">{{ t('nav.skip') }}</a>
     <Nav />
     <div class="app-content">
-      <NuxtPage />
+      <main id="main" tabindex="-1">
+        <NuxtPage />
+      </main>
       <Footer />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-const { locale } = useLocale()
+const { locale, t } = useLocale()
 
 useHead({
   htmlAttrs: {

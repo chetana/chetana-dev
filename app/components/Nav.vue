@@ -1,15 +1,16 @@
 <template>
   <!-- ── Sidebar (desktop always visible, mobile slide-in) ── -->
-  <aside class="sidebar" :class="{ open: mobileOpen }">
+  <aside id="site-sidebar" class="sidebar" :class="{ open: mobileOpen }">
     <div class="sidebar-header">
       <NuxtLink to="/" class="logo" @click="mobileOpen = false">CY</NuxtLink>
       <p class="logo-sub">Chetana YIN</p>
     </div>
 
-    <nav class="sidebar-nav">
+    <nav class="sidebar-nav" :aria-label="t('nav.aria')">
       <a href="/#about"      class="nav-link" :class="{ 'scrollspy-active': activeSection === 'about' }"      @click.prevent="scrollToSection('about')">{{ t('nav.about') }}</a>
       <a href="/#experience" class="nav-link" :class="{ 'scrollspy-active': activeSection === 'experience' }" @click.prevent="scrollToSection('experience')">{{ t('nav.experience') }}</a>
       <a href="/#skills"     class="nav-link" :class="{ 'scrollspy-active': activeSection === 'skills' }"     @click.prevent="scrollToSection('skills')">{{ t('nav.skills') }}</a>
+      <NuxtLink to="/labo"   class="nav-link" @click="mobileOpen = false">{{ t('nav.labo') }}</NuxtLink>
       <a href="/#education"  class="nav-link" :class="{ 'scrollspy-active': activeSection === 'education' }"  @click.prevent="scrollToSection('education')">{{ t('nav.education') }}</a>
       <NuxtLink to="/projects"  class="nav-link" @click="mobileOpen = false">{{ t('nav.projects') }}</NuxtLink>
       <NuxtLink to="/blog"      class="nav-link" @click="mobileOpen = false">{{ t('nav.blog') }}</NuxtLink>
@@ -35,6 +36,7 @@
       class="burger"
       :class="{ open: mobileOpen }"
       :aria-expanded="mobileOpen"
+      aria-controls="site-sidebar"
       aria-label="Menu"
       @click="mobileOpen = !mobileOpen"
     >
@@ -85,6 +87,24 @@ onUnmounted(() => {
 })
 
 watch(() => route.path, () => nextTick(updateActiveSection))
+watch(() => route.fullPath, () => { mobileOpen.value = false })
+
+watch(mobileOpen, (open) => {
+  if (import.meta.client) document.body.style.overflow = open ? 'hidden' : ''
+})
+
+function onKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && mobileOpen.value) mobileOpen.value = false
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', onKeydown)
+  if (import.meta.client) document.body.style.overflow = ''
+})
 </script>
 
 <style scoped>
@@ -155,15 +175,15 @@ watch(() => route.path, () => nextTick(updateActiveSection))
 
 .nav-link:hover {
   color: var(--text);
-  background: rgba(196, 150, 60, 0.08);
-  border-left-color: rgba(196, 150, 60, 0.5);
+  background: rgba(13, 148, 136, 0.08);
+  border-left-color: rgba(13, 148, 136, 0.45);
   transform: translateX(2px);
 }
 
 .nav-link.router-link-active,
 .nav-link.scrollspy-active {
   color: var(--accent-light);
-  background: rgba(196, 150, 60, 0.12);
+  background: rgba(13, 148, 136, 0.11);
   border-left-color: var(--accent);
   font-weight: 700;
 }
@@ -193,7 +213,7 @@ watch(() => route.path, () => nextTick(updateActiveSection))
   background: var(--accent);
   color: #fff;
   transform: translateY(-1px);
-  box-shadow: 0 3px 10px rgba(196,150,60,0.3);
+  box-shadow: 0 3px 10px rgba(13,148,136,0.3);
 }
 
 /* ─── Mobile top bar ────────────────────────────────────────────────────── */
@@ -230,7 +250,7 @@ watch(() => route.path, () => nextTick(updateActiveSection))
   transition: background 0.2s;
 }
 
-.burger:hover { background: rgba(196, 150, 60, 0.1); }
+.burger:hover { background: rgba(13, 148, 136, 0.1); }
 
 .burger span {
   display: block;
@@ -266,12 +286,25 @@ watch(() => route.path, () => nextTick(updateActiveSection))
   .sidebar {
     width: min(280px, 85vw);
     transform: translateX(-110%);
+    visibility: hidden;
     z-index: 200;
     box-shadow: 6px 0 32px rgba(0, 0, 0, 0.12);
+    transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.32s;
   }
 
   .sidebar.open {
     transform: translateX(0);
+    visibility: visible;
+  }
+
+  .nav-link {
+    padding: 0.78rem 0.85rem;
+    font-size: 0.92rem;
+  }
+
+  .lang-btn {
+    min-height: 44px;
+    padding: 0.5rem 1.1rem;
   }
 
   .mobile-bar {

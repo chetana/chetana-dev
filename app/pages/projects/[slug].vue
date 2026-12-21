@@ -174,8 +174,8 @@ h1 { font-size: 2.4rem; line-height: 1.15; margin-bottom: 1.4rem; }
 .project-content :deep(code) {
   font-family: monospace;
   font-size: 0.88em;
-  background: rgba(196, 150, 60, 0.1);
-  border: 1px solid rgba(196, 150, 60, 0.2);
+  background: rgba(13, 148, 136, 0.1);
+  border: 1px solid rgba(13, 148, 136, 0.2);
   border-radius: 4px;
   padding: 0.1em 0.4em;
   color: var(--accent-light);

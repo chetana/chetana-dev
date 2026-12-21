@@ -203,7 +203,7 @@ h1 { font-size: 2rem; margin-bottom: 1rem; }
 }
 
 .post-content :deep(thead) {
-  background: var(--bg-card, rgba(196, 150, 60, 0.08));
+  background: var(--bg-card, rgba(13, 148, 136, 0.08));
 }
 
 .post-content :deep(th),
@@ -219,7 +219,7 @@ h1 { font-size: 2rem; margin-bottom: 1rem; }
 }
 
 .post-content :deep(tbody tr:hover) {
-  background: rgba(196, 150, 60, 0.04);
+  background: rgba(13, 148, 136, 0.04);
 }
 
 .post-content :deep(pre) {

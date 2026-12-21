@@ -19,7 +19,7 @@
       </div>
       <div class="stat">
         <div class="stat-number">50+</div>
-        <div class="stat-label">Modules en prod</div>
+        <div class="stat-label">{{ t('stat.modules') }}</div>
       </div>
     </div>
 
@@ -29,7 +29,7 @@
       <h2 class="section-title">{{ t('about.title') }}</h2>
       <div class="about-grid">
         <div class="about-text">
-          <p><strong>{{ locale === 'fr' ? 'Je ne suis pas le manager qui regarde des dashboards.' : "I'm not the manager who stares at dashboards." }}</strong> {{ t('about.p1').replace(/^[^.]+\.\s*/, '') }}</p>
+          <p v-html="t('about.p1')" />
           <p v-html="t('about.p2')" />
           <p>{{ t('about.p3') }}</p>
           <p v-html="t('about.p4')" />
@@ -71,10 +71,11 @@
         <h3>AI Infrastructure Engineer</h3>
         <p>{{ t('ai.p1') }}</p>
         <p>{{ t('ai.p2') }}</p>
+        <NuxtLink to="/labo" class="ai-lab-link">{{ t('ai.labLink') }} →</NuxtLink>
         <div class="ai-metrics">
           <div class="ai-metric">
             <div class="ai-metric-value">63</div>
-            <div class="ai-metric-label">Custom AI skills</div>
+            <div class="ai-metric-label">{{ t('ai.m1') }}</div>
           </div>
           <div class="ai-metric">
             <div class="ai-metric-value">15</div>
@@ -92,30 +93,13 @@
       </div>
     </section>
 
-    <!-- Side Projects -->
-    <section id="side-projects" class="section fade-in">
-      <div class="section-label">Projets perso</div>
-      <h2 class="section-title">Ce que je construis en dehors du boulot</h2>
-      <div class="skills-grid">
-        <div class="highlight">
-          <div class="highlight-title">Parlons</div>
-          <div class="highlight-desc">Assistant IA de français pour Lys — tuteur proactif, mémoire vectorisée, mode dictionnaire et vocal. Next.js, PostgreSQL pgvector, GLM.</div>
-        </div>
-        <div class="highlight">
-          <div class="highlight-title">chetbox</div>
-          <div class="highlight-desc">Serveur perso Scaleway : ~22 services, 17 containers, Caddy, monitoring, backups. Déploiement par CI uniquement.</div>
-        </div>
-        <div class="highlight">
-          <div class="highlight-title">Chetbot</div>
-          <div class="highlight-desc">Bot Discord Hermes — lecture mails, sync Moogle, publication de sites statiques. Python, Docker, Caddy.</div>
-        </div>
-      </div>
-    </section>
+    <!-- Labo IA / projets récents -->
+    <LaboTeaser />
 
     <!-- Education -->
     <section id="education" class="section fade-in">
       <div class="section-label">{{ t('edu.label') }}</div>
-      <h2 class="section-title">Education</h2>
+      <h2 class="section-title">{{ t('edu.title') }}</h2>
       <div class="grid-2">
         <div class="edu-card">
           <div class="edu-school">EPITECH</div>
@@ -185,31 +169,40 @@ const { locale, t } = useLocale()
 const { data: experiences } = await useFetch('/api/experiences', { default: () => [] })
 const { data: skillsByCategory } = await useFetch<Record<string, Array<{ name: string; color: string }>>>('/api/skills', { default: () => ({}) })
 
-const description = computed(() => locale.value === 'fr'
-  ? "Engineering Manager & hands-on tech lead avec 13 ans d'exp\u00e9rience. Portfolio, projets et blog technique."
-  : 'Engineering Manager & hands-on tech lead with 13 years of experience. Portfolio, projects and technical blog.'
-)
+const description = computed(() => {
+  if (locale.value === 'en') return 'Hands-on Engineering Manager & AI Infrastructure Engineer with 13 years of experience. LLM sales copilot, sovereign AI stack, 3D games and tech blog.'
+  if (locale.value === 'km') return 'Engineering Manager hands-on & AI Infrastructure Engineer ជាមួយបទពិសោធន៍ ១៣ ឆ្នាំ។ Copilot LLM stack AI អធិបតេយ្យ ហ្គេម 3D និងប្លុកបច្ចេកទេស។'
+  return "Engineering Manager hands-on & AI Infrastructure Engineer : 13 ans d'expérience, copilote LLM, stack IA souveraine, jeux 3D et blog technique."
+})
+
+const seoTitle = 'Chetana YIN \u2014 Engineering Manager & AI Infrastructure Engineer'
 
 useSeoMeta({
-  title: 'Chetana YIN \u2014 Engineering Manager',
+  title: seoTitle,
   description,
-  ogTitle: 'Chetana YIN \u2014 Engineering Manager',
+  ogTitle: seoTitle,
   ogDescription: description,
   ogType: 'website',
   twitterCard: 'summary',
-  twitterTitle: 'Chetana YIN \u2014 Engineering Manager',
+  twitterTitle: seoTitle,
   twitterDescription: description
 })
 
 onMounted(() => {
+  const targets = document.querySelectorAll('.fade-in')
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(el => el.classList.add('visible'))
+    return
+  }
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible')
+        observer.unobserve(entry.target)
       }
     })
-  }, { threshold: 0.1 })
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el))
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' })
+  targets.forEach(el => observer.observe(el))
 })
 </script>
 
@@ -287,6 +280,16 @@ onMounted(() => {
 
 .ai-section h3 { font-size: 1.3rem; margin-bottom: 1rem; }
 .ai-section p { color: var(--text-muted); margin-bottom: 1rem; }
+
+.ai-lab-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+.ai-lab-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .ai-metrics {
   display: grid;

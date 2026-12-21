@@ -19,6 +19,7 @@ Portfolio dynamique, blog technique et projets personnels de **Chetana YIN** —
 | Route | Description |
 |---|---|
 | `/` | Homepage — hero, stats, about, experience timeline, skills, education, contact |
+| `/labo` | Labo IA — expérimentations récentes (agents, infra, jeux 3D, outils) |
 | `/projects` | Liste des projets personnels |
 | `/projects/health` | ↗ Redirect 301 vers [pushup.chetana.fr](https://pushup.chetana.fr) |
 | `/projects/imagichet` | Génération et édition d'images avec Vertex AI Imagen 3 |
