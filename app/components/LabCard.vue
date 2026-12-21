@@ -9,7 +9,7 @@
 
     <div class="lab-card-title">
       <p class="lab-kicker">{{ l(project.kicker) }}</p>
-      <h3>{{ project.name }}</h3>
+      <h3>{{ l(project.name) }}</h3>
     </div>
 
     <dl class="lab-facts">
@@ -32,15 +32,12 @@
       {{ l(project.shows) }}
     </p>
 
-    <footer v-if="project.url || project.blogSlug" class="lab-card-foot">
-      <a v-if="project.url" :href="project.url" target="_blank" rel="noopener" class="lab-link">
-        {{ project.urlLabel ? l(project.urlLabel) : t('labo.visit') }}
-        <span aria-hidden="true">↗</span>
-      </a>
-      <NuxtLink v-if="project.blogSlug" :to="`/blog/${project.blogSlug}`" class="lab-link secondary">
+    <footer class="lab-card-foot">
+      <NuxtLink v-if="project.blogSlug" :to="`/blog/${project.blogSlug}`" class="lab-link">
         {{ t('labo.readPost') }}
         <span aria-hidden="true">→</span>
       </NuxtLink>
+      <span class="lab-note">{{ t('labo.privateNote') }}</span>
     </footer>
   </article>
 </template>
@@ -218,13 +215,11 @@ const statusLabel = computed(() => t(`labo.status.${props.project.status}`))
   color: var(--accent);
 }
 
-.lab-link.secondary {
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-.lab-link.secondary:hover {
-  color: var(--accent-light);
+.lab-note {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-dim);
+  align-self: center;
 }
 
 @media (max-width: 480px) {

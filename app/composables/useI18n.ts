@@ -148,12 +148,12 @@ const translations: Record<string, Record<string, string>> = {
   'labo.approach': { fr: 'Approche', en: 'Approach', km: 'វិធីសាស្ត្រ' },
   'labo.stack': { fr: 'Stack', en: 'Stack', km: 'បច្ចេកវិទ្យា' },
   'labo.shows': { fr: 'Ce que ça montre', en: 'What it shows', km: 'អ្វីដែលវាបង្ហាញ' },
-  'labo.visit': { fr: 'Ouvrir le projet', en: 'Open project', km: 'បើកគម្រោង' },
+  'labo.privateNote': { fr: 'Démo privée sur demande — pas de lien public.', en: 'Private demo on request — no public link.', km: 'បង្ហាញឯកជនតាមការស្នើសុំ — គ្មានតំណសាធារណៈទេ។' },
   'labo.readPost': { fr: "Lire l'article", en: 'Read the post', km: 'អានអត្ថបទ' },
   'labo.status.live': { fr: 'En ligne', en: 'Live', km: 'ដំណើរការ' },
   'labo.status.prototype': { fr: 'Prototype jouable', en: 'Playable prototype', km: 'គម្រោងសាកល្បងលេងបាន' },
   'labo.status.wip': { fr: 'En cours', en: 'In progress', km: 'កំពុងអភិវឌ្ឍ' },
-  'labo.status.private': { fr: 'En ligne · accès privé', en: 'Live · private access', km: 'ដំណើរការ · ចូលប្រើឯកជន' },
+  'labo.status.private': { fr: 'Usage privé', en: 'Private use', km: 'ការប្រើប្រាស់ឯកជន' },
   'labo.status.experiment': { fr: 'Expérimentation', en: 'Experiment', km: 'ការពិសោធន៍' },
 
   // Education

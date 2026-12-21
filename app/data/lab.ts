@@ -4,27 +4,31 @@ export type LabStatus = 'live' | 'prototype' | 'private' | 'wip' | 'experiment'
 
 export type LabProject = {
   id: string
-  name: string
+  name: Localized
   kicker: Localized
   status: LabStatus
   problem: Localized
   approach: Localized
   stack: string[]
   shows: Localized
-  url?: string
-  urlLabel?: Localized
   blogSlug?: string
   featured?: boolean
 }
 
+// Volontairement générique : aucune URL, aucun sous-domaine ni nom d'app perso.
+// Les réalisations sont présentées par capacité, avec la mention « démo privée sur demande ».
 export const labProjects: LabProject[] = [
   {
-    id: 'chetbot-chetbox',
-    name: 'Chetbot & chetbox',
+    id: 'orchestration-agents',
+    name: {
+      fr: "Orchestration d'agents IA",
+      en: 'AI agent orchestration',
+      km: 'ការរៀបចំ agents AI'
+    },
     kicker: {
-      fr: "Infra perso & orchestration d'agents",
-      en: 'Personal infra & agent orchestration',
-      km: 'ហេដ្ឋារចនាសម្ព័ន្ធផ្ទាល់ខ្លួន និងការរៀបចំ agents'
+      fr: 'Infra perso & agents au quotidien',
+      en: 'Personal infra & everyday agents',
+      km: 'ហេដ្ឋារចនាសម្ព័ន្ធផ្ទាល់ខ្លួន និង agents ប្រចាំថ្ងៃ'
     },
     status: 'live',
     problem: {
@@ -33,9 +37,9 @@ export const labProjects: LabProject[] = [
       km: 'បង្វិលប្រព័ន្ធផ្ទាល់ខ្លួនប្រហែល ២២ សេវាកម្ម (អ៊ីមែល តាមដាន ការបោះពុម្ព agents) ដោយមិនពឹងលើ SaaS ឬចំណាយពេលយប់។'
     },
     approach: {
-      fr: "Un serveur Scaleway (Caddy, conteneurs, monitoring, backups, déploiement par CI uniquement) + le bot Discord Hermes et une orchestration multi-agents (OpenCode Go, MCP, skills maison, suivi des budgets et quotas).",
-      en: 'A single Scaleway server (Caddy, containers, monitoring, backups, CI-only deploys) plus the Hermes Discord bot and multi-agent orchestration (OpenCode Go, MCP, custom skills, budget and quota tracking).',
-      km: 'ម៉ាស៊ីន Scaleway មួយ (Caddy កុងតឺន័រ monitoring backups ដាក់ពង្រាយតាម CI តែប៉ុណ្ណោះ) + bot Discord Hermes និងការរៀបចំ agents ច្រើន (OpenCode Go, MCP, skills ផ្ទាល់ខ្លួន និងការតាមដានថវិកា/quota)។'
+      fr: "Serveur perso auto-hébergé (Caddy, conteneurs, monitoring, backups, déploiement par CI uniquement) + bot Discord maison et orchestration multi-agents : serveurs MCP, skills custom, suivi des budgets et quotas.",
+      en: 'Self-hosted personal server (Caddy, containers, monitoring, backups, CI-only deploys) plus a home-made Discord bot and multi-agent orchestration: MCP servers, custom skills, budget and quota tracking.',
+      km: 'ម៉ាស៊ីនផ្ទាល់ខ្លួនស្វ័យបង្ហោះ (Caddy កុងតឺន័រ monitoring backups ដាក់ពង្រាយតាម CI តែប៉ុណ្ណោះ) + bot Discord ធ្វើដោយខ្លួនឯង និងការរៀបចំ agents ច្រើន៖ MCP servers skills ផ្ទាល់ខ្លួន និងការតាមដានថវិកា/quota។'
     },
     stack: ['Python', 'Docker', 'Caddy', 'Scaleway', 'Discord', 'MCP'],
     shows: {
@@ -47,23 +51,27 @@ export const labProjects: LabProject[] = [
     featured: true
   },
   {
-    id: 'angkor-scroll',
-    name: "Lotus d'Angkor : La Traversée",
+    id: 'side-scroller-3d',
+    name: {
+      fr: 'Side-scroller 3D',
+      en: '3D side-scroller',
+      km: 'ហ្គេម 3D ខាងក្រោយ'
+    },
     kicker: {
-      fr: 'Side-scroller 3D · prototype jouable',
-      en: '3D side-scroller · playable prototype',
-      km: 'ហ្គេម 3D ខាងក្រោយ · គម្រោងសាកល្បងលេងបាន'
+      fr: 'Prototype 3D chaleureux',
+      en: 'Warm 3D prototype',
+      km: 'គម្រោងសាកល្បង 3D ដ៏កក់ក្តៅ'
     },
     status: 'prototype',
     problem: {
-      fr: "Un side-scroller 3D chaleureux à Angkor peut-il donner envie de courir jusqu'au sanctuaire pour récolter tous les lotus ?",
-      en: 'Can a warm 3D side-scroller set in Angkor make you want to run all the way to the sanctuary to collect every lotus?',
-      km: 'តើហ្គេម 3D ដ៏កក់ក្តៅនៅអង្គរ អាចធ្វើឱ្យចង់រត់ទៅដល់ប្រាសាទដើម្បីប្រមូលផ្កាឈូកទាំងអស់ឬទេ?'
+      fr: "Un side-scroller 3D chaleureux peut-il donner envie de parcourir tout le niveau pour récolter chaque objet ?",
+      en: 'Can a warm 3D side-scroller make you want to explore the whole level to collect every single item?',
+      km: 'តើហ្គេម 3D ដ៏កក់ក្តៅអាចធ្វើឱ្យចង់រុករកគ្រប់កម្រិតដើម្បីប្រមូលវត្ថុទាំងអស់ឬទេ?'
     },
     approach: {
-      fr: 'Monde 3D WebGL fait main avec des agents de code : 44 lotus, 3 cœurs, 4 checkpoints, lever de soleil sur Angkor, commandes clavier et tactiles.',
-      en: 'A WebGL 3D world hand-built with coding agents: 44 lotuses, 3 hearts, 4 checkpoints, sunrise over Angkor, keyboard and touch controls.',
-      km: 'ពិភព 3D WebGL បង្កើតដោយដៃជាមួយ agents៖ ផ្កាឈូក ៤៤ ៣ បេះដូង ៤ checkpoints ថ្ងៃរះលើអង្គរ និងការគ្រប់គ្រងដោយក្តារចុច/ប៉ះ។'
+      fr: 'Monde 3D WebGL fait main avec des agents de code : collecte, 3 vies, 4 checkpoints, commandes clavier et tactiles.',
+      en: 'A WebGL 3D world hand-built with coding agents: collectibles, 3 lives, 4 checkpoints, keyboard and touch controls.',
+      km: 'ពិភព 3D WebGL បង្កើតដោយដៃជាមួយ agents៖ ការប្រមូលវត្ថុ ៣ ជីវិត ៤ checkpoints និងការគ្រប់គ្រងដោយក្តារចុច/ប៉ះ។'
     },
     stack: ['Three.js', 'WebGL', 'JavaScript', 'Game design'],
     shows: {
@@ -71,27 +79,30 @@ export const labProjects: LabProject[] = [
       en: 'Rapidly prototyping a complete, playable 3D experience — art direction included.',
       km: 'បង្កើតបទពិសោធន៍ 3D ពេញលេញលេងបានយ៉ាងលឿន រួមទាំងទិសដៅសិល្បៈ។'
     },
-    url: 'https://angkor-scroll.chetana.fr',
     featured: true
   },
   {
-    id: 'lys-coffre',
-    name: 'Coffre privé — lys.chetana.fr',
+    id: 'coffre-photo',
+    name: {
+      fr: 'Coffre photo/vidéo privé',
+      en: 'Private photo/video vault',
+      km: 'ទូរផ្ទុករូបថត/វីដេអូឯកជន'
+    },
     kicker: {
-      fr: 'Photos & vidéos entre Paris et Phnom Penh',
-      en: 'Photos & videos between Paris and Phnom Penh',
-      km: 'រូបថត និងវីដេអូរវាងប៉ារីស និងភ្នំពេញ'
+      fr: 'PWA auto-hébergée · en cours',
+      en: 'Self-hosted PWA · in progress',
+      km: 'PWA ស្វ័យបង្ហោះ · កំពុងអភិវឌ្ឍ'
     },
     status: 'wip',
     problem: {
-      fr: 'Partager photos et vidéos à 9 074 km de distance sans confier nos souvenirs à un cloud tiers.',
-      en: 'Share photos and videos 9,074 km apart without handing our memories to a third-party cloud.',
-      km: 'ចែករំលែករូបថត និងវីដេអូចម្ងាយ ៩ ០៧៤ គីឡូម៉ែត្រ ដោយមិនប្រគល់អនុស្សាវរីយ៍របស់យើងទៅឱ្យ cloud ផ្សេង។'
+      fr: 'Partager photos et vidéos privées entre deux personnes sans confier ses souvenirs à un cloud tiers.',
+      en: 'Sharing private photos and videos between two people without handing memories to a third-party cloud.',
+      km: 'ចែករំលែករូបថត និងវីដេអូឯកជនរវាងមនុស្សពីរនាក់ ដោយមិនប្រគល់អនុស្សាវរីយ៍ទៅ cloud ផ្សេង។'
     },
     approach: {
-      fr: "PWA SvelteKit trilingue (FR/EN/KM) auto-hébergée, stockage objet S3 pour photos et vidéos ; compagnon mobile Expo en cours — pas encore livré.",
-      en: "Self-hosted trilingual SvelteKit PWA (FR/EN/KM), S3 object storage for photos and videos; Expo mobile companion in progress — not shipped yet.",
-      km: 'PWA SvelteKit បីភាសា (FR/EN/KM) ស្វ័យបង្ហោះ ផ្ទុករូបថត/វីដេអូលើ S3។ កម្មវិធីទូរស័ព្ទ Expo កំពុងអភិវឌ្ឍ — មិនទាន់បញ្ចប់ទេ។'
+      fr: 'PWA SvelteKit trilingue auto-hébergée, stockage objet S3 pour photos et vidéos ; compagnon mobile Expo en cours — pas encore livré.',
+      en: 'Self-hosted trilingual SvelteKit PWA, S3 object storage for photos and videos; Expo mobile companion in progress — not shipped yet.',
+      km: 'PWA SvelteKit បីភាសាស្វ័យបង្ហោះ ផ្ទុករូបថត/វីដេអូលើ S3។ កម្មវិធីទូរស័ព្ទ Expo កំពុងអភិវឌ្ឍ — មិនទាន់បញ្ចប់ទេ។'
     },
     stack: ['SvelteKit', 'S3', 'PWA', 'i18n FR/EN/KM'],
     shows: {
@@ -99,45 +110,51 @@ export const labProjects: LabProject[] = [
       en: 'Designing a complete product — storage, privacy, mobile UX, three languages — while being clear about what is not finished yet.',
       km: 'រចនាផលិតផលពេញលេញ — ការផ្ទុក ភាពឯកជន UX ទូរស័ព្ទ និងបីភាសា — ហើយទទួលស្គាល់អ្វីដែលមិនទាន់រួច។'
     },
-    url: 'https://lys.chetana.fr',
     featured: true
   },
   {
-    id: 'lotus-city',
-    name: 'Lotus City — Paris Noël',
+    id: 'balade-3d-rpg',
+    name: {
+      fr: 'Balade 3D & mini-RPG cosy',
+      en: 'Cosy 3D stroll & mini-RPG',
+      km: 'ដើរលេង 3D និង mini-RPG កក់ក្តៅ'
+    },
     kicker: {
-      fr: 'Balade 3e personne & RPG cosy · prototype',
-      en: 'Third-person stroll & cosy RPG · prototype',
-      km: 'ដើរលេងទស្សនៈទី៣ និង RPG កក់ក្តៅ · គម្រោងសាកល្បង'
+      fr: 'Prototype 3D · exploration & dialogues',
+      en: '3D prototype · exploration & dialogue',
+      km: 'គម្រោងសាកល្បង 3D · រុករក និងសន្ទនា'
     },
     status: 'prototype',
     problem: {
-      fr: 'Et si on se promenait à Paris pendant Noël, avec Lys comme compagnon de quête ?',
-      en: 'What if you could stroll through Paris at Christmas, with Lys as your quest companion?',
-      km: 'តើយើងអាចដើរលេងក្នុងទីក្រុងប៉ារីសពេលបុណ្យណូអែល ជាមួយ Lys ជាដៃគូផ្សងព្រេងឬទេ?'
+      fr: 'Et si une balade 3D cosy devenait un mini-RPG avec des dialogues, des objectifs et des combats tour par tour ?',
+      en: 'What if a cosy 3D stroll became a mini-RPG with dialogue, objectives and turn-based battles?',
+      km: 'ចុះបើការដើរលេង 3D កក់ក្តៅក្លាយជា mini-RPG ជាមួយការសន្ទនា គោលដៅ និងការប្រយុទ្ធវេន?'
     },
     approach: {
-      fr: 'Monde 3D Three.js, dialogues, trois vœux à retrouver, mini-combat J-RPG et contrôles tactiles.',
-      en: 'Three.js 3D world, dialogue, three wishes to find, a small J-RPG battle and touch controls.',
-      km: 'ពិភព 3D Three.js ការសន្ទនា បំណងប្រាថ្នាបីដែលត្រូវរក ការប្រយុទ្ធ J-RPG តូច និងការគ្រប់គ្រងដោយប៉ះ។'
+      fr: 'Monde 3D Three.js, dialogues, trois objectifs à retrouver, combat J-RPG et contrôles tactiles.',
+      en: 'Three.js 3D world, dialogue, three objectives to find, a J-RPG battle and touch controls.',
+      km: 'ពិភព 3D Three.js ការសន្ទនា គោលដៅបីដែលត្រូវរក ការប្រយុទ្ធ J-RPG និងការគ្រប់គ្រងដោយប៉ះ។'
     },
     stack: ['Three.js', 'WebGL', 'JavaScript', 'Narration'],
     shows: {
       fr: 'Game design, narration et 3D temps réel dans un prototype qui tient sur mobile.',
       en: 'Game design, narrative and real-time 3D in a prototype that runs on mobile.',
       km: 'Game design ការនិទានរឿង និង 3D ពេលវេលាពិតក្នុងគម្រោងសាកល្បងដែលដំណើរការលើទូរស័ព្ទ។'
-    },
-    url: 'https://lotus-city.chetana.fr'
+    }
   },
   {
-    id: 'djust-capture',
-    name: 'Capture verticale — DJUST vs les SaaS',
-    kicker: {
-      fr: 'Shooter arcade · pixel art',
-      en: 'Arcade shooter · pixel art',
-      km: 'ហ្គេមបាញ់ arcade · pixel art'
+    id: 'shooter-pixel-art',
+    name: {
+      fr: 'Shooter arcade pixel art',
+      en: 'Pixel-art arcade shooter',
+      km: 'ហ្គេមបាញ់ arcade pixel art'
     },
-    status: 'live',
+    kicker: {
+      fr: 'Jeu navigateur · Canvas 2D',
+      en: 'Browser game · Canvas 2D',
+      km: 'ហ្គេមក្នុង browser · Canvas 2D'
+    },
+    status: 'prototype',
     problem: {
       fr: "Un jeu d'arcade court, satirique et immédiatement jouable dans le navigateur.",
       en: 'A short, satirical arcade game you can play right away in the browser.',
@@ -153,16 +170,19 @@ export const labProjects: LabProject[] = [
       fr: "Boucle de jeu, rythme et finition arcade — l'équivalent d'un kata technique, mais jouable.",
       en: 'Game loop, pacing and arcade polish — the equivalent of a technical kata, but playable.',
       km: 'ចង្វាក់ហ្គេម និងការបញ្ចប់បែប arcade — ដូច kata បច្ចេកទេស ប៉ុន្តែលេងបាន។'
-    },
-    url: 'https://djust-capture.chetana.fr'
+    }
   },
   {
-    id: 'food-note',
-    name: 'Food Note',
+    id: 'liste-courses',
+    name: {
+      fr: 'Liste de courses partagée',
+      en: 'Shared shopping list',
+      km: 'បញ្ជីទិញឥវ៉ាន់រួមគ្នា'
+    },
     kicker: {
-      fr: 'Liste de courses partagée · PWA',
-      en: 'Shared shopping list · PWA',
-      km: 'បញ្ជីទិញឥវ៉ាន់រួមគ្នា · PWA'
+      fr: 'PWA hors-ligne · usage privé',
+      en: 'Offline PWA · private use',
+      km: 'PWA ក្រៅបណ្តាញ · ប្រើប្រាស់ឯកជន'
     },
     status: 'private',
     problem: {
@@ -180,22 +200,25 @@ export const labProjects: LabProject[] = [
       fr: "Résilience réseau et simplicité d'usage : la technique s'efface derrière le besoin quotidien.",
       en: 'Network resilience and simplicity: the tech gets out of the way of the everyday need.',
       km: 'ភាពរឹងមាំចំពោះបណ្តាញ និងភាពងាយស្រួលប្រើ៖ បច្ចេកវិទ្យាលាក់ខ្លួននៅពីក្រោយតម្រូវការប្រចាំថ្ងៃ។'
-    },
-    url: 'https://food-note.chetana.fr'
+    }
   },
   {
-    id: 'parlons',
-    name: 'Parlons',
+    id: 'tuteur-ia',
+    name: {
+      fr: 'Tuteur de langue propulsé par IA',
+      en: 'AI-powered language tutor',
+      km: 'គ្រូបង្រៀនភាសាដំណើរការដោយ AI'
+    },
     kicker: {
-      fr: 'Tuteur de français pour Lys · expérimentation IA',
-      en: 'French tutor for Lys · AI experiment',
-      km: 'គ្រូបង្រៀនភាសាបារាំងសម្រាប់ Lys · ការពិសោធន៍ AI'
+      fr: 'Expérimentation LLM · mémoire & voix',
+      en: 'LLM experiment · memory & voice',
+      km: 'ការពិសោធន៍ LLM · ការចងចាំ និងសំឡេង'
     },
     status: 'experiment',
     problem: {
-      fr: 'Un tuteur de français proactif pour Lys : corriger, expliquer, mémoriser, avec un mode dictionnaire et vocal.',
-      en: 'A proactive French tutor for Lys: correct, explain, remember, with dictionary and voice modes.',
-      km: 'គ្រូបង្រៀនភាសាបារាំងសកម្មសម្រាប់ Lys៖ កែ ពន្យល់ ចងចាំ ជាមួយរបៀបវចនានុក្រម និងសំឡេង។'
+      fr: 'Un tuteur de langue proactif : corriger, expliquer, mémoriser, avec un mode dictionnaire et vocal.',
+      en: 'A proactive language tutor: correct, explain, remember, with dictionary and voice modes.',
+      km: 'គ្រូបង្រៀនភាសាសកម្ម៖ កែ ពន្យល់ ចងចាំ ជាមួយរបៀបវចនានុក្រម និងសំឡេង។'
     },
     approach: {
       fr: 'Assistant IA appuyé sur une mémoire vectorisée (pgvector) et GLM, pensé comme un compagnon apprentissage.',
